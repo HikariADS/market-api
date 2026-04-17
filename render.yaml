@@ -4,7 +4,6 @@ services:
     runtime: docker
     dockerfilePath: ./Dockerfile
     # Render route traffic vào port này
-    port: 10000
     # Render dùng endpoint này để kiểm tra app có sống không
     healthCheckPath: /health
     envVars:
