@@ -14,8 +14,8 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
-// Health check cho Render (và các load balancer khác)
-app.MapGet("/health", () => Results.Ok(new { status = "healthy" }));
+var port = Environment.GetEnvironmentVariable("PORT") ?? "8080";
+builder.WebHost.UseUrls($"http://0.0.0.0:{port}");
 
 app.UseHttpsRedirection();
 
